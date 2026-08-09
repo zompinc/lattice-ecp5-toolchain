@@ -91,7 +91,9 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
 # examples/ecp5_evn_multiboot. The multiboot/Makefile reads $PRJTRELLIS_DIR
 # (set in devcontainer.json containerEnv) to find this. Pinned to a tag
 # so the weekly cron picks up upstream drift on a bump-commit, not
-# silently via HEAD changes.
+# silently via HEAD changes. Renovate watches upstream releases and
+# opens the bump PR.
+# renovate: datasource=github-releases depName=YosysHQ/prjtrellis
 ARG PRJTRELLIS_VERSION=1.4
 RUN git clone --depth=1 --branch ${PRJTRELLIS_VERSION} \
         https://github.com/YosysHQ/prjtrellis.git /opt/prjtrellis
@@ -100,7 +102,9 @@ RUN git clone --depth=1 --branch ${PRJTRELLIS_VERSION} \
 
 # Not packaged in trixie apt. Small ~30 s build. Used by the multiboot
 # Makefile and advanced LiteX flows as an openfpgaloader alternative.
-# ecpprog has no upstream tags, so pin a commit SHA. Bump on intent.
+# ecpprog has no upstream tags, so pin a commit SHA. Renovate tracks
+# the upstream main branch and PRs a new SHA when HEAD moves.
+# renovate: datasource=git-refs depName=ecpprog packageName=https://github.com/gregdavill/ecpprog branch=main
 ARG ECPPROG_COMMIT=1931c3e121f682536a9d80ca1ce1b651c11aef76
 RUN git clone https://github.com/gregdavill/ecpprog.git /tmp/ecpprog \
     && git -C /tmp/ecpprog checkout ${ECPPROG_COMMIT} \
@@ -114,7 +118,8 @@ RUN git clone https://github.com/gregdavill/ecpprog.git /tmp/ecpprog \
 # at time of writing, with bug fixes around JTAG init and ECP5 board
 # presets. Building from source keeps the container at parity with what
 # Zomp bench machines run natively. Pinned to a tag for reproducible
-# builds — bump on intent. ~2 min build.
+# builds; Renovate PRs tag bumps. ~2 min build.
+# renovate: datasource=github-releases depName=trabucayre/openFPGALoader
 ARG OPENFPGALOADER_VERSION=v1.1.1
 RUN git clone --depth=1 --branch ${OPENFPGALOADER_VERSION} \
         https://github.com/trabucayre/openFPGALoader.git /tmp/openfpgaloader \
@@ -149,7 +154,9 @@ RUN git clone --depth=1 --branch ${OPENFPGALOADER_VERSION} \
 #      or `extern`, which Trixie's GCC 14 rejects under its default
 #      `-fno-common` with `multiple definition of bitbang_swd`. Fixed
 #      post-tag upstream.
-# Pin to the current master HEAD SHA — bump on intent.
+# Pin to a HEAD SHA of the default branch (riscv_spinal). Renovate
+# tracks that branch and PRs a new SHA when HEAD moves.
+# renovate: datasource=git-refs depName=openocd-vexriscv packageName=https://github.com/SpinalHDL/openocd_riscv branch=riscv_spinal
 ARG OPENOCD_VEXRISCV_COMMIT=a0220ad302589de0e9ed41344ccf5a87118cf54b
 RUN git clone https://github.com/SpinalHDL/openocd_riscv.git /tmp/ocd-src \
     && git -C /tmp/ocd-src checkout ${OPENOCD_VEXRISCV_COMMIT} \

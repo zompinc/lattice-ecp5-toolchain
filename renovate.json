@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", "customManagers:dockerfileVersions"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track branch HEAD for untagged upstreams pinned by commit SHA in Dockerfile ARGs",
+      "managerFilePatterns": ["**/[Dd]ockerfile*"],
+      "matchStrings": [
+        "# renovate: datasource=git-refs depName=(?<depName>\\S+) packageName=(?<packageName>\\S+) branch=(?<currentValue>\\S+)\\sARG\\s+[A-Za-z0-9_]+_COMMIT=(?<currentDigest>[a-f0-9]{40})"
+      ],
+      "datasourceTemplate": "git-refs"
+    }
+  ]
+}
