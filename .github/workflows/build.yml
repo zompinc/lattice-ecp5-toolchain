@@ -92,7 +92,7 @@ jobs:
 
       - name: Compute image tags
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
           # Multi-line `images` list: each non-empty line becomes a target.
           # When DOCKERHUB_USERNAME is unset the docker.io line is empty
