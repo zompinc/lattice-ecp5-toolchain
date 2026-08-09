@@ -34,7 +34,10 @@ adds:
 | LiteX + migen + litedram | pip (git HEAD) | tracking upstream |
 | `pythondata-cpu-vexriscv` + `compiler_rt` + `picolibc` | pip (git) | tracking upstream |
 
-Pins live in Dockerfile `ARG`s — bumps are intent-only. The weekly
+Pins live in Dockerfile `ARG`s. [Renovate](https://docs.renovatebot.com/)
+watches each pinned upstream (see `renovate.json` and the
+`# renovate:` annotations in the Dockerfile) and opens a PR when a new
+release or branch HEAD appears - merging one is the bump. The weekly
 cron or any Dockerfile change refreshes `latest`. This table can lag
 the Dockerfile by a build or two; the Dockerfile is authoritative.
 
