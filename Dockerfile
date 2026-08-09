@@ -26,7 +26,7 @@
 #   6. pip — LiteX family from git HEAD. Reasoning in the inline
 #      comment below; tl;dr trixie Python 3.13 + PyPI migen don't agree.
 
-FROM mcr.microsoft.com/devcontainers/base:trixie
+FROM mcr.microsoft.com/devcontainers/base:trixie@sha256:025b74bb5f7ac53edd77e01aa7188c359aab100e23a2f6220bde50bbb9fd31dd
 
 # --- 1. apt -------------------------------------------------------------------
 
